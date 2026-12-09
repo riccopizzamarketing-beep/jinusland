@@ -217,7 +217,7 @@
       display: block;
       filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.8));
       transform-origin: center center;
-      animation: faceIntroSlow 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: faceIntroSlow 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .face-intro-loader {
@@ -228,7 +228,7 @@
       color: rgba(255, 255, 255, 0.72);
       text-shadow: none;
       opacity: 0;
-      animation: faceLoaderFade 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: faceLoaderFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes faceLoaderFade {
@@ -336,8 +336,8 @@
       opacity: 0;
       transition: background 0.35s ease;
       animation:
-        pinkSpread 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2.6s forwards,
-        pinkPulse 5s ease-in-out 4.1s infinite alternate;
+        pinkSpread 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards,
+        pinkPulse 5s ease-in-out 2.6s infinite alternate;
     }
 
     @keyframes pinkSpread {
@@ -387,7 +387,7 @@
       opacity: 0;
       pointer-events: none;
       z-index: 6;
-      animation: popTopBadges 0.5s cubic-bezier(0.22, 1, 0.36, 1) 4.1s forwards;
+      animation: popTopBadges 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.6s forwards;
     }
 
     @keyframes popTopBadges {
@@ -463,6 +463,8 @@
       font-size: clamp(1.29rem, 3.81vw, 1.52rem);
       font-weight: 400;
       letter-spacing: -0.03em;
+      line-height: 1.32;
+      white-space: pre-line;
       color: #ffffff;
       text-align: center;
       transform: translateY(8px) scale(0.95);
@@ -470,7 +472,7 @@
       -webkit-filter: blur(9px);
       opacity: 0;
       pointer-events: none;
-      animation: popBottomSub 0.5s cubic-bezier(0.22, 1, 0.36, 1) 4.36s forwards;
+      animation: popBottomSub 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.86s forwards;
     }
 
     @keyframes popBottomSub {
@@ -521,7 +523,7 @@
       transition: color 0.35s ease;
 
       animation: charReveal 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: calc(2.6s + var(--i) * 0.17s);
+      animation-delay: calc(1.1s + var(--i) * 0.17s);
     }
 
     .title-char-j {
@@ -576,7 +578,7 @@
       transform: translateY(10px) scale(0.94);
       filter: blur(9px);
       -webkit-filter: blur(9px);
-      animation: popSocialBtns 0.5s cubic-bezier(0.22, 1, 0.36, 1) 4.36s forwards;
+      animation: popSocialBtns 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.86s forwards;
     }
 
     @keyframes popSocialBtns {
@@ -664,7 +666,7 @@
       flex-direction: column;
       align-items: center;
       opacity: 0;
-      animation: sheenAppear 0.35s ease 4.62s forwards;
+      animation: sheenAppear 0.35s ease 3.12s forwards;
     }
 
     .section-group {
@@ -1534,12 +1536,13 @@
       transition: opacity 0.28s ease-in 0.12s, filter 0.35s ease;
     }
 
-    /* Instant cut switching on Branding cards (no fade-in / fade-out) */
-    .is-instant-slider .cover-slide,
-    .is-instant-slider .cover-slide.is-active,
-    .is-instant-slider.is-manual .cover-slide,
+    /* Branding mini cards: soft fade-out -> fade-in (dip to black) instead of an instant cut */
+    .is-instant-slider.is-manual .cover-slide {
+      transition: opacity 0.24s ease-out, filter 0.35s ease;
+    }
+
     .is-instant-slider.is-manual .cover-slide.is-active {
-      transition: filter 0.35s ease;
+      transition: opacity 0.32s ease-in 0.14s, filter 0.35s ease;
     }
 
     .deck-footer-row {
@@ -1666,12 +1669,13 @@
       transition: opacity 0.46s ease-in 0.2s, filter 0.35s ease;
     }
 
+    /* Opened SMM cards: fade-out -> fade-in (no direct flip) */
     .modal-slideshow.is-fast-fade .modal-slide {
-      transition: opacity 0.16s ease, filter 0.35s ease;
+      transition: opacity 0.24s ease-out, filter 0.35s ease;
     }
 
     .modal-slideshow.is-fast-fade .modal-slide.is-active {
-      transition: opacity 0.16s ease, filter 0.35s ease;
+      transition: opacity 0.32s ease-in 0.14s, filter 0.35s ease;
     }
 
     .modal-preview-frame.is-square-frame {
@@ -1797,8 +1801,8 @@
 
     .preview-modal-close {
       position: absolute;
-      top: -2.75rem;
-      right: 0;
+      top: -2.25rem;
+      right: -4px;
       width: 34px;
       height: 34px;
       border-radius: 0;
@@ -1864,9 +1868,10 @@
       stroke-width: 1.85;
     }
 
-    /* Project title + description caption above seamless 2x2 Branding grid */
+    /* Project title + description caption above Branding card (symmetric padding keeps caption centered & clear of close ×) */
     .modal-branding-caption {
       width: 100%;
+      padding: 0 2.6rem;
       text-align: center;
       font-size: clamp(1.25rem, 3.64vw, 1.46rem);
       font-weight: 400;
@@ -1876,55 +1881,119 @@
       margin-bottom: -0.2rem;
     }
 
+    .preview-modal-inner.is-branding-modal .preview-modal-close {
+      top: -0.15rem;
+      right: -4px;
+    }
+
     .modal-branding-caption-title {
       font-weight: 700;
       color: #ffffff;
     }
 
-    /* Single-image scrollable gallery for Branding projects (finger swipe + mouse wheel/drag, zero arrows) */
-    .modal-branding-grid {
+    /* Opened Branding cards: fade in-out stack (trackpad / swipe / drag / arrows) */
+    .modal-branding-stage {
+      position: relative;
       width: 100%;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+    }
+
+    .modal-branding-stage.hidden {
+      display: none;
+    }
+
+    .modal-branding-grid {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.3 / 1;
+      max-height: 74dvh;
+      overflow: hidden;
       background: #000000;
       border: 1.15px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: pan-x;
-    }
-
-    .modal-branding-grid::-webkit-scrollbar {
-      display: none;
+      touch-action: pan-y;
     }
 
     .modal-branding-grid.is-dragging {
       cursor: grabbing;
-      scroll-snap-type: none;
     }
 
     .modal-branding-tile {
-      flex: 0 0 100%;
-      width: 100%;
-      aspect-ratio: 1.3 / 1;
-      max-height: 74dvh;
-      scroll-snap-align: center;
-      scroll-snap-stop: always;
-      position: relative;
+      position: absolute;
+      inset: 0;
       border-radius: 0;
       overflow: hidden;
       background: #000000;
-      border: none;
       margin: 0;
       padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+      transition: opacity 0.24s ease-out;
+    }
+
+    .modal-branding-tile.is-active {
+      opacity: 1;
+      z-index: 1;
+      transition: opacity 0.32s ease-in 0.14s;
+    }
+
+    /* Side arrows next to opened Branding card (desktop) */
+    .modal-branding-side {
+      position: absolute;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      margin-top: -23px;
+      z-index: 3;
+    }
+
+    .modal-branding-side.slide-pager-prev {
+      right: calc(100% + 0.9rem);
+    }
+
+    .modal-branding-side.slide-pager-next {
+      left: calc(100% + 0.9rem);
+    }
+
+    .modal-branding-side svg,
+    .modal-branding-pager .slide-pager-arrow svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.6;
+    }
+
+    /* Mobile arrows under "полный проект" button (hidden on desktop) */
+    .modal-branding-pager {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1rem;
+      margin-top: -0.35rem;
+    }
+
+    .modal-branding-pager .slide-pager-arrow {
+      width: 42px;
+      height: 42px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .preview-modal-inner.is-branding-modal {
+      width: min(calc(100vw - 150px), 820px, calc(74dvh * 1.3));
+    }
+
+    @media (max-width: 768px) {
+      .modal-branding-side {
+        display: none;
+      }
+      .preview-modal-inner.is-branding-modal {
+        width: min(92vw, 820px, calc(74dvh * 1.3));
+      }
+      .preview-modal-inner.is-branding-modal .modal-branding-pager {
+        display: inline-flex;
+      }
     }
 
     .modal-branding-img {
@@ -2219,7 +2288,7 @@
       align-items: flex-end;
       font-family: inherit;
       opacity: 0;
-      animation: sheenAppear 0.3s ease 4.62s forwards;
+      animation: sheenAppear 0.3s ease 3.12s forwards;
     }
 
     .lang-current {
@@ -2301,7 +2370,7 @@
       align-items: center;
       font-family: inherit;
       opacity: 0;
-      animation: sheenAppear 0.3s ease 4.62s forwards;
+      animation: sheenAppear 0.3s ease 3.12s forwards;
     }
 
     .theme-dot-btn {
@@ -2424,7 +2493,7 @@
       pointer-events: none;
       opacity: 0;
       transform: translate3d(0, 0, 0);
-      animation: sheenAppear 0.3s ease 4.62s forwards;
+      animation: sheenAppear 0.3s ease 3.12s forwards;
       transition:
         transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2598,7 +2667,7 @@
       justify-content: flex-end;
       gap: 1.55rem;
       opacity: 0;
-      animation: sheenAppear 0.35s ease 4.62s forwards;
+      animation: sheenAppear 0.35s ease 3.12s forwards;
     }
 
     .bottom-face-reveal {
@@ -2932,11 +3001,13 @@
         width: 18.6px;
         height: 18.6px;
       }
-      .modal-slide-pager .slide-pager-arrow {
+      .modal-slide-pager .slide-pager-arrow,
+      .modal-branding-side {
         width: 45px;
         height: 45px;
       }
-      .modal-slide-pager .slide-pager-arrow svg {
+      .modal-slide-pager .slide-pager-arrow svg,
+      .modal-branding-side svg {
         width: 26.5px;
         height: 26.5px;
       }
@@ -2953,7 +3024,7 @@
         height: 13.9px;
       }
       .preview-modal-inner.is-branding-modal {
-        width: min(92vw, 871px, calc(74dvh * 1.3));
+        width: min(calc(100vw - 150px), 871px, calc(74dvh * 1.3));
       }
       .preview-modal-inner.is-smm-modal {
         width: min(88vw, 595px, 70dvh);
@@ -3018,49 +3089,140 @@
       }
     }
 
+    /* Mobile-only dimmed blurred backdrop behind open nav / lang / theme switchers */
+    .mobile-menu-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 95;
+        background: rgba(0, 0, 0, 0.62);
+        backdrop-filter: blur(7px);
+        -webkit-backdrop-filter: blur(7px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        will-change: opacity;
+        transition: opacity 0.2s ease, visibility 0.2s;
+      }
+      .mobile-menu-backdrop.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      /* Phone downward GPU-composited nav dropdown (zero layout reflow -> silky 60fps+) */
+      .nav-capsule {
+        position: relative;
+        transition: background 0.2s ease;
+      }
+      .nav-current {
+        transition: color 0.18s ease;
+      }
+      .nav-switcher.open .nav-current {
+        max-width: 220px;
+        padding-left: 0.72rem;
+        padding-right: 0.72rem;
+        opacity: 1;
+        pointer-events: auto;
+        color: var(--dot-color);
+      }
+      .nav-switcher.open .nav-chevron {
+        transform: rotate(90deg);
+      }
+      .nav-menu {
+        position: absolute;
+        top: calc(100% + 0.45rem);
+        left: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.34rem;
+        padding: 0.52rem 0.9rem;
+        min-width: 152px;
+        max-width: none;
+        overflow: visible;
+        background: rgba(16, 16, 16, 0.9);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+        opacity: 0;
+        visibility: hidden;
+        transform: translate3d(-50%, -10px, 0) scale(0.94);
+        transform-origin: top center;
+        pointer-events: none;
+        will-change: transform, opacity;
+        transition:
+          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.18s ease,
+          visibility 0.22s;
+      }
+      .nav-switcher.open .nav-menu {
+        max-width: none;
+        opacity: 1;
+        visibility: visible;
+        transform: translate3d(-50%, 0, 0) scale(1);
+        pointer-events: auto;
+      }
+      .nav-option {
+        font-size: clamp(0.96rem, 2.64vw, 1.09rem);
+      }
+      .nav-option.active {
+        display: none;
+      }
+    }
+
     @media (max-width: 480px) {
-      /* Menu button +25% on phone (square frosted blur backing, zero border) */
+      /* Menu +15% larger on phone (downward smooth dropdown, matching item font size) */
       .nav-switcher {
         top: 0.92rem;
       }
       .nav-capsule {
-        padding: 0.22rem 0.26rem;
+        padding: 0.25rem 0.3rem;
       }
       .nav-current {
-        font-size: 0.98rem;
-        padding: 0.24rem 0.62rem;
-        max-width: 180px;
+        font-size: 1.13rem;
+        padding: 0.28rem 0.72rem;
+        max-width: 210px;
       }
       .nav-menu {
-        gap: 0.24rem;
+        gap: 0.34rem;
+        padding: 0.54rem 0.95rem;
+        min-width: 162px;
       }
       .nav-option {
-        padding: 0.2rem 0.28rem;
-        font-size: 0.85rem;
+        padding: 0.3rem 0.56rem;
+        font-size: 1.13rem;
       }
       .nav-option-icon {
-        padding: 0.2rem 0.28rem;
+        padding: 0.32rem 0.56rem;
       }
       .pixel-pencil {
-        width: 13px;
-        height: 13px;
+        width: 16px;
+        height: 16px;
       }
-      /* Language & 'j' switcher tucked closely to outer edges and -15% smaller so they never overlap content on scroll */
+      /* Language switcher +10% larger on phone */
       .lang-switcher {
         top: 1.02rem;
         right: 0.32rem;
       }
       .lang-current {
-        padding: 0.24rem 0.22rem;
+        padding: 0.26rem 0.24rem;
       }
       .pixel-lang {
-        height: 12.5px;
+        height: 13.75px;
+      }
+      .lang-menu {
+        gap: 0.3rem;
+        margin-top: 0.26rem;
       }
       .lang-option {
-        padding: 0.18rem 0.22rem;
+        padding: 0.2rem 0.24rem;
       }
       .lang-option .pixel-lang {
-        height: 11.5px;
+        height: 12.65px;
       }
       .theme-switcher {
         top: 0.98rem;
@@ -3100,11 +3262,11 @@
         margin-bottom: 0.45rem;
       }
       .apple-badge {
-        font-size: clamp(1.38rem, 6.9vw, 1.98rem);
-        padding: 0.72rem clamp(1.1rem, 4.5vw, 2.2rem);
+        font-size: clamp(1.24rem, 6.21vw, 1.78rem);
+        padding: 0.65rem clamp(0.99rem, 4.05vw, 1.98rem);
       }
       .apple-badge.b-3 {
-        margin-top: -0.72rem;
+        margin-top: -0.65rem;
       }
       .title {
         font-size: clamp(4.2rem, 19.1vw, 5.6rem);
@@ -3422,6 +3584,7 @@
   </div>
 
   <!-- Top-left accent color pixelated 'j' switcher (spins with scroll) -->
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
   <div class="theme-switcher" id="themeSwitcher">
     <button class="theme-dot-btn theme-current" id="themeCurrent" type="button" aria-expanded="false" aria-label="Сменить оттенок сайта">
       <span class="theme-j-glyph" id="themeCurrentDot">
@@ -3477,7 +3640,7 @@
         </div>
 
         <h1 class="title" id="title" aria-label="jinushi"><span class="title-char title-char-j" style="--i:0"><svg class="title-pixel-j" viewBox="1 0 4 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v2H3zM3 3h2v6H3zM1 9h4v1H1zM1 10h3v1H1z" /></svg></span><span class="title-char" style="--i:1">i</span><span class="title-char" style="--i:2">n</span><span class="title-char" style="--i:3">u</span><span class="title-char" style="--i:4">s</span><span class="title-char" style="--i:5">h</span><span class="title-char" style="--i:6">i</span></h1>
-        <p class="title-sub" id="i18nTitleSub">делаю дизайн и моушн</p>
+        <p class="title-sub" id="i18nTitleSub">делаю дизайн и моушн<br />иногда вайбкод проекты</p>
       </div>
     </main>
 
@@ -3591,10 +3754,10 @@
               </div>
             </div>
             <div class="deck-footer-row">
-              <a class="preview-watch-btn" href="https://www.behance.net/gallery/144711515/HKBAD-architecture-college-2022" target="_blank" rel="noopener noreferrer">
+              <button class="preview-watch-btn" type="button" data-open-modal="hkbad">
                 <svg class="preview-watch-icon" viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
                 <span class="open-project-btn-label">открыть проект</span>
-              </a>
+              </button>
               <div class="slide-pager" aria-label="Перелистывание слайдов хкбад">
                 <button class="slide-pager-arrow slide-pager-prev" type="button" data-slide-step="-1" aria-label="Предыдущий слайд">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 6 5 12 11 18" /></svg>
@@ -3625,10 +3788,10 @@
               </div>
             </div>
             <div class="deck-footer-row">
-              <a class="preview-watch-btn" href="https://www.behance.net/gallery/226526537/ALOVA-tatto-studio-2024" target="_blank" rel="noopener noreferrer">
+              <button class="preview-watch-btn" type="button" data-open-modal="alova">
                 <svg class="preview-watch-icon" viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
                 <span class="open-project-btn-label">открыть проект</span>
-              </a>
+              </button>
               <div class="slide-pager" aria-label="Перелистывание слайдов alova">
                 <button class="slide-pager-arrow slide-pager-prev" type="button" data-slide-step="-1" aria-label="Предыдущий слайд">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 6 5 12 11 18" /></svg>
@@ -3659,10 +3822,10 @@
               </div>
             </div>
             <div class="deck-footer-row">
-              <a class="preview-watch-btn" href="https://www.behance.net/gallery/143627381/ATV2-music-album-2022" target="_blank" rel="noopener noreferrer">
+              <button class="preview-watch-btn" type="button" data-open-modal="atv2">
                 <svg class="preview-watch-icon" viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
                 <span class="open-project-btn-label">открыть проект</span>
-              </a>
+              </button>
               <div class="slide-pager" aria-label="Перелистывание слайдов atv2">
                 <button class="slide-pager-arrow slide-pager-prev" type="button" data-slide-step="-1" aria-label="Предыдущий слайд">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 6 5 12 11 18" /></svg>
@@ -3851,7 +4014,15 @@
     <div class="preview-modal-inner" id="previewModalInner">
       <button class="preview-modal-close" id="previewModalClose" type="button" aria-label="Закрыть">&times;</button>
       <p class="modal-branding-caption hidden" id="modalBrandingCaption"></p>
-      <div class="modal-branding-grid hidden" id="modalBrandingGrid"></div>
+      <div class="modal-branding-stage hidden" id="modalBrandingStage">
+        <button class="slide-pager-arrow slide-pager-prev modal-branding-side" type="button" data-branding-step="-1" aria-label="Предыдущий слайд">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 6 5 12 11 18" /></svg>
+        </button>
+        <div class="modal-branding-grid hidden" id="modalBrandingGrid"></div>
+        <button class="slide-pager-arrow slide-pager-next modal-branding-side" type="button" data-branding-step="1" aria-label="Следующий слайд">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+        </button>
+      </div>
       <div class="modal-preview-frame" id="modalPreviewFrame">
         <div class="modal-slideshow hidden" id="modalSlideshow"></div>
         <img class="modal-preview-strip hidden" id="modalPreviewStrip" src="" alt="" decoding="async" />
@@ -3871,6 +4042,14 @@
         <svg class="modal-yt-icon" viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
         <span id="modalActionBtnLabel">полный проект на биханс</span>
       </a>
+      <div class="modal-branding-pager" id="modalBrandingPager" aria-label="Перелистывание слайдов">
+        <button class="slide-pager-arrow slide-pager-prev" type="button" data-branding-step="-1" aria-label="Предыдущий слайд">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 6 5 12 11 18" /></svg>
+        </button>
+        <button class="slide-pager-arrow slide-pager-next" type="button" data-branding-step="1" aria-label="Следующий слайд">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -4073,10 +4252,10 @@
         started = true;
         document.body.classList.remove('wait-face');
 
-        // Smooth 2-second 0% -> 100% loading text counter under the small face
+        // Smooth 0.76-second 0% -> 100% loading text counter under the small face (-0.5s faster intro)
         const loaderEl = document.getElementById('faceIntroLoader');
         if (loaderEl) {
-          const loadDuration = 2000;
+          const loadDuration = 760;
           const loadStart = performance.now();
           function tickLoader(now) {
             const progress = Math.max(0, Math.min(1, (now - loadStart) / loadDuration));
@@ -4096,7 +4275,7 @@
         setTimeout(() => {
           const intro = document.getElementById('faceIntro');
           if (intro) intro.remove();
-        }, 2650);
+        }, 1150);
 
         setupScrollProximityBoost();
 
@@ -4214,6 +4393,48 @@
       plusBtns.forEach((btn) => plusObserver.observe(btn));
     })();
 
+    // Mobile dimmed+blurred backdrop synced with open nav / lang / theme switchers
+    (function initMobileMenuBackdrop() {
+      const backdrop = document.getElementById('mobileMenuBackdrop');
+      const entries = [
+        { id: 'navSwitcher', btnId: 'navCurrent' },
+        { id: 'langSwitcher', btnId: 'langCurrent' },
+        { id: 'themeSwitcher', btnId: 'themeCurrent' }
+      ];
+
+      function syncBackdrop(keepOpenId) {
+        let anyOpen = false;
+        entries.forEach(({ id, btnId }) => {
+          const sw = document.getElementById(id);
+          const btn = document.getElementById(btnId);
+          if (!sw) return;
+          if (keepOpenId && id !== keepOpenId && sw.classList.contains('open')) {
+            sw.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+          if (sw.classList.contains('open')) anyOpen = true;
+        });
+        if (backdrop) {
+          backdrop.classList.toggle('is-open', anyOpen);
+        }
+      }
+
+      if (backdrop) {
+        backdrop.addEventListener('click', (e) => {
+          e.stopPropagation();
+          entries.forEach(({ id, btnId }) => {
+            const sw = document.getElementById(id);
+            const btn = document.getElementById(btnId);
+            if (sw) sw.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+          backdrop.classList.remove('is-open');
+        });
+      }
+
+      window.__syncMobileMenuBackdrop = syncBackdrop;
+    })();
+
     // Top-center section navigation dropdown + scroll-spy + scroll-direction hide/reveal with blur
     (function initNavSwitcher() {
       const navSwitcher = document.getElementById('navSwitcher');
@@ -4249,6 +4470,7 @@
           navSwitcher.classList.add('is-ready');
           navSwitcher.classList.remove('open');
           navCurrent.setAttribute('aria-expanded', 'false');
+          if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop();
         }
         navSwitcher.classList.toggle('is-hidden', hidden);
       }
@@ -4300,6 +4522,7 @@
         e.stopPropagation();
         const isOpen = navSwitcher.classList.toggle('open');
         navCurrent.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop(isOpen ? 'navSwitcher' : null);
       });
 
       navOptions.forEach((btn) => {
@@ -4310,6 +4533,7 @@
           setActiveLabel(targetId);
           navSwitcher.classList.remove('open');
           navCurrent.setAttribute('aria-expanded', 'false');
+          if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop();
           if (targetId === 'contact') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else if (targetEl) {
@@ -4321,6 +4545,7 @@
       document.addEventListener('click', () => {
         navSwitcher.classList.remove('open');
         navCurrent.setAttribute('aria-expanded', 'false');
+        if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop();
       });
     })();
 
@@ -4584,7 +4809,9 @@
       const modalInner = document.getElementById('previewModalInner');
       const closeBtn = document.getElementById('previewModalClose');
       const brandingCaptionEl = document.getElementById('modalBrandingCaption');
+      const brandingStageEl = document.getElementById('modalBrandingStage');
       const brandingGridEl = document.getElementById('modalBrandingGrid');
+      const brandingStepBtns = Array.from(document.querySelectorAll('[data-branding-step]'));
       const modalFrame = document.getElementById('modalPreviewFrame');
       const timelineTrack = document.getElementById('modalTimelineTrack');
       const slidePagerEl = document.getElementById('modalSlidePager');
@@ -4659,6 +4886,8 @@
       let activeModalType = null;
       let currentSlideIdx = 0;
       let modalSlideImgs = [];
+      let brandingSlideIdx = 0;
+      let brandingTiles = [];
 
       // Ensure visible inline motion videos resume on mobile Safari once their Wave 3 src is hydrated
       const ensureInlinePlay = () => {
@@ -4743,66 +4972,160 @@
         }
       };
 
-      let brandingWheelLockUntil = 0;
-
       function stepBrandingSlide(delta) {
-        if (!brandingGridEl || brandingGridEl.classList.contains('hidden')) return;
-        const pageW = brandingGridEl.clientWidth;
-        if (!pageW) return;
-        const maxIdx = Math.max(0, brandingGridEl.children.length - 1);
-        const curIdx = Math.round(brandingGridEl.scrollLeft / pageW);
-        const nextIdx = Math.max(0, Math.min(maxIdx, curIdx + delta));
-        brandingGridEl.scrollTo({ left: nextIdx * pageW, behavior: 'smooth' });
+        const count = brandingTiles.length;
+        if (!count || !modal.classList.contains('open')) return;
+        const nextIdx = ((brandingSlideIdx + delta) % count + count) % count;
+        if (nextIdx === brandingSlideIdx) return;
+        if (brandingTiles[brandingSlideIdx]) {
+          brandingTiles[brandingSlideIdx].classList.remove('is-active');
+        }
+        brandingSlideIdx = nextIdx;
+        brandingTiles[brandingSlideIdx].classList.add('is-active');
       }
 
-      // Mouse wheel + click-and-drag scrolling on single-image Branding gallery (touch swipe is native scroll-snap)
+      brandingStepBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const step = Number(btn.getAttribute('data-branding-step')) || 1;
+          stepBrandingSlide(step);
+        });
+      });
+
+      // Mac trackpad two-finger swipe / mouse wheel (fade in-out, strictly 1 gesture = 1 slide even with long macOS inertia tails)
+      let modalWheelAccum = 0;
+      let modalWheelConsumed = false;
+      let modalWheelLastDir = 0;
+      let modalWheelLastTrigger = 0;
+      let modalWheelIdleTimer = null;
+
+      function resetModalWheelState() {
+        modalWheelAccum = 0;
+        modalWheelConsumed = false;
+        modalWheelLastDir = 0;
+        if (modalWheelIdleTimer) {
+          clearTimeout(modalWheelIdleTimer);
+          modalWheelIdleTimer = null;
+        }
+      }
+
+      modal.addEventListener('wheel', (e) => {
+        if (!modal.classList.contains('open')) return;
+        const isSmm = Boolean(slideshowDecks[activeModalType]);
+        const isBranding = Boolean(brandingGrids[activeModalType]);
+        if (!isSmm && !isBranding) return;
+
+        e.preventDefault();
+        const now = performance.now();
+        const primary = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+
+        // Keep extending idle timer during the entire macOS inertia tail so trailing momentum never flips extra slides
+        if (modalWheelIdleTimer) clearTimeout(modalWheelIdleTimer);
+        modalWheelIdleTimer = setTimeout(() => {
+          modalWheelAccum = 0;
+          modalWheelConsumed = false;
+          modalWheelLastDir = 0;
+          modalWheelIdleTimer = null;
+        }, 180);
+
+        if (Math.abs(primary) < 1) return;
+        const dir = primary > 0 ? 1 : -1;
+
+        // Only unlock early if user deliberately reverses swipe direction after minimum cooldown
+        if (modalWheelConsumed) {
+          if (dir !== modalWheelLastDir && Math.abs(primary) >= 14 && (now - modalWheelLastTrigger) >= 300) {
+            modalWheelConsumed = false;
+            modalWheelAccum = 0;
+          } else {
+            return;
+          }
+        }
+
+        if ((now - modalWheelLastTrigger) < 340) return;
+
+        if (modalWheelLastDir && dir !== modalWheelLastDir) {
+          modalWheelAccum = 0;
+        }
+        modalWheelLastDir = dir;
+        modalWheelAccum += primary;
+
+        if (Math.abs(modalWheelAccum) >= 24) {
+          modalWheelAccum = 0;
+          modalWheelConsumed = true;
+          modalWheelLastTrigger = now;
+          if (isSmm) {
+            stepSmmModalSlide(dir);
+          } else {
+            stepBrandingSlide(dir);
+          }
+        }
+      }, { passive: false });
+
+      // Touch swipe + click-and-drag on opened Branding cards (fade in-out, no direct scroll)
       if (brandingGridEl) {
-        brandingGridEl.addEventListener('wheel', (e) => {
-          if (!modal.classList.contains('open') || brandingGridEl.classList.contains('hidden')) return;
-          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        let brTouchStartX = 0;
+        let brTouchStartY = 0;
+        let brTouchLastX = 0;
+        let brTouchAxis = null;
+
+        brandingGridEl.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          brTouchStartX = e.touches[0].clientX;
+          brTouchStartY = e.touches[0].clientY;
+          brTouchLastX = brTouchStartX;
+          brTouchAxis = null;
+        }, { passive: true });
+
+        brandingGridEl.addEventListener('touchmove', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          const x = e.touches[0].clientX;
+          const y = e.touches[0].clientY;
+          brTouchLastX = x;
+          const dx = x - brTouchStartX;
+          const dy = y - brTouchStartY;
+          if (brTouchAxis === null && (Math.abs(dx) > 9 || Math.abs(dy) > 9)) {
+            brTouchAxis = Math.abs(dx) > Math.abs(dy) * 1.1 ? 'x' : 'y';
+          }
+          if (brTouchAxis === 'x') {
             e.preventDefault();
-            const now = performance.now();
-            if (now < brandingWheelLockUntil || Math.abs(e.deltaY) < 4) return;
-            brandingWheelLockUntil = now + 340;
-            stepBrandingSlide(e.deltaY > 0 ? 1 : -1);
           }
         }, { passive: false });
 
+        brandingGridEl.addEventListener('touchend', () => {
+          if (brTouchAxis === 'x' && brandingGrids[activeModalType]) {
+            const dx = brTouchLastX - brTouchStartX;
+            if (Math.abs(dx) >= 30) {
+              stepBrandingSlide(dx < 0 ? 1 : -1);
+            }
+          }
+          brTouchAxis = null;
+        }, { passive: true });
+
         let isDragging = false;
         let dragStartX = 0;
-        let dragStartScroll = 0;
         let dragMoved = 0;
 
         brandingGridEl.addEventListener('mousedown', (e) => {
           if (e.button !== 0) return;
           isDragging = true;
           dragStartX = e.clientX;
-          dragStartScroll = brandingGridEl.scrollLeft;
           dragMoved = 0;
           brandingGridEl.classList.add('is-dragging');
         });
 
         window.addEventListener('mousemove', (e) => {
           if (!isDragging) return;
-          const dx = e.clientX - dragStartX;
-          dragMoved = dx;
-          brandingGridEl.scrollLeft = dragStartScroll - dx;
+          dragMoved = e.clientX - dragStartX;
         });
 
         const endDrag = () => {
           if (!isDragging) return;
           isDragging = false;
           brandingGridEl.classList.remove('is-dragging');
-          const pageW = brandingGridEl.clientWidth;
-          if (!pageW) return;
-          const maxIdx = Math.max(0, brandingGridEl.children.length - 1);
-          const startIdx = Math.round(dragStartScroll / pageW);
-          let targetIdx = Math.round(brandingGridEl.scrollLeft / pageW);
-          if (Math.abs(dragMoved) > 36 && targetIdx === startIdx) {
-            targetIdx = startIdx + (dragMoved < 0 ? 1 : -1);
+          if (Math.abs(dragMoved) >= 36 && brandingGrids[activeModalType]) {
+            stepBrandingSlide(dragMoved < 0 ? 1 : -1);
           }
-          targetIdx = Math.max(0, Math.min(maxIdx, targetIdx));
-          brandingGridEl.scrollTo({ left: targetIdx * pageW, behavior: 'smooth' });
+          dragMoved = 0;
         };
 
         window.addEventListener('mouseup', endDrag);
@@ -4812,9 +5135,12 @@
       function openModal(type, startIdx) {
         activeModalType = type;
         const initialSlideIdx = Number.isFinite(startIdx) ? startIdx : 0;
+        resetModalWheelState();
         slideshowEl.className = 'modal-slideshow hidden';
         slideshowEl.innerHTML = '';
         modalSlideImgs = [];
+        brandingTiles = [];
+        brandingSlideIdx = 0;
         stripEl.className = 'modal-preview-strip hidden';
         fillEl.className = 'modal-timeline-fill';
         fillEl.style.transform = '';
@@ -4831,10 +5157,12 @@
           brandingCaptionEl.classList.add('hidden');
           brandingCaptionEl.innerHTML = '';
         }
+        if (brandingStageEl) {
+          brandingStageEl.classList.add('hidden');
+        }
         if (brandingGridEl) {
           brandingGridEl.className = 'modal-branding-grid hidden';
           brandingGridEl.innerHTML = '';
-          brandingGridEl.scrollLeft = 0;
         }
         if (modalInner) {
           modalInner.classList.remove('is-branding-modal', 'is-smm-modal');
@@ -4849,13 +5177,14 @@
 
         if (brandingGrids[type] && brandingGridEl) {
           const grid = brandingGrids[type];
+          const clampedStart = Math.max(0, Math.min(grid.images.length - 1, initialSlideIdx));
           if (modalInner) modalInner.classList.add('is-branding-modal');
           if (modalFrame) modalFrame.classList.add('hidden');
           renderBrandingCaption(type);
 
           grid.images.forEach((src, i) => {
             const tile = document.createElement('div');
-            tile.className = 'modal-branding-tile';
+            tile.className = i === clampedStart ? 'modal-branding-tile is-active' : 'modal-branding-tile';
             const img = document.createElement('img');
             img.className = 'modal-branding-img';
             img.src = src;
@@ -4865,7 +5194,10 @@
             img.draggable = false;
             tile.appendChild(img);
             brandingGridEl.appendChild(tile);
+            brandingTiles.push(tile);
           });
+          brandingSlideIdx = clampedStart;
+          if (brandingStageEl) brandingStageEl.classList.remove('hidden');
           brandingGridEl.classList.remove('hidden');
 
           if (grid.href && actionBtn && actionBtnLabel) {
@@ -4911,18 +5243,6 @@
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-
-        if (brandingGrids[type] && brandingGridEl) {
-          const jumpToStart = () => {
-            const pageW = brandingGridEl.clientWidth;
-            if (!pageW) return;
-            const maxIdx = Math.max(0, brandingGridEl.children.length - 1);
-            const clamped = Math.max(0, Math.min(maxIdx, initialSlideIdx));
-            brandingGridEl.scrollLeft = clamped * pageW;
-          };
-          jumpToStart();
-          requestAnimationFrame(jumpToStart);
-        }
       }
 
       function closeModal() {
@@ -4986,7 +5306,7 @@
         ru: {
           badge1: 'я егор',
           badge2: 'и это моё портфолио',
-          titleSub: 'делаю дизайн и моушн',
+          titleSub: 'делаю дизайн и моушн\nиногда вайбкод проекты',
           brandingDescBefore: 'создание айдентики ',
           brandingDescMuted: '[лого, характер, цвета и многое другое]',
           brandingDescAfter: ' для\u00A0различных\u00A0брендов',
@@ -5010,7 +5330,7 @@
         ua: {
           badge1: 'я єгор',
           badge2: 'і це моє портфоліо',
-          titleSub: 'роблю дизайн та моушн',
+          titleSub: 'роблю дизайн та моушн\nіноді вайбкод проєкти',
           brandingDescBefore: 'створення айдентики ',
           brandingDescMuted: '[лого, характер, кольори та багато іншого]',
           brandingDescAfter: ' для різних брендів',
@@ -5034,7 +5354,7 @@
         eng: {
           badge1: "i'm egor",
           badge2: 'and this is my portfolio',
-          titleSub: 'i do design & motion',
+          titleSub: 'i do design & motion\nsometimes vibecode projects',
           brandingDescBefore: 'brand identity design ',
           brandingDescMuted: '[logo, character, colors & much more]',
           brandingDescAfter: ' for various brands',
@@ -5058,7 +5378,7 @@
         cz: {
           badge1: 'jsem egor',
           badge2: 'a tohle je moje portfolio',
-          titleSub: 'dělám design a motion',
+          titleSub: 'dělám design a motion\nobčas vibecode projekty',
           brandingDescBefore: 'tvorba identity ',
           brandingDescMuted: '[logo, charakter, barvy a mnohem víc]',
           brandingDescAfter: ' pro různé značky',
@@ -5082,7 +5402,7 @@
         '日本語': {
           badge1: '私はエゴルです',
           badge2: 'これは私のポートフォリオです',
-          titleSub: 'デザインとモーションを制作しています',
+          titleSub: 'デザインとモーション\nたまにバイブコード制作',
           brandingDescBefore: 'アイデンティティ制作 ',
           brandingDescMuted: '[ロゴ、世界観、カラーなど]',
           brandingDescAfter: ' 多様なブランドへ',
@@ -5163,6 +5483,7 @@
               setLanguage(lang);
               switcher.classList.remove('open');
               currentBtn.setAttribute('aria-expanded', 'false');
+              if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop();
             });
             menu.appendChild(btn);
           });
@@ -5278,11 +5599,13 @@
         e.stopPropagation();
         const isOpen = switcher.classList.toggle('open');
         currentBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop(isOpen ? 'langSwitcher' : null);
       });
 
       document.addEventListener('click', () => {
         switcher.classList.remove('open');
         currentBtn.setAttribute('aria-expanded', 'false');
+        if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop();
       });
 
       renderMenu();
@@ -5977,6 +6300,7 @@
               setTheme(theme);
               switcher.classList.remove('open');
               currentBtn.setAttribute('aria-expanded', 'false');
+              if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop();
             });
             menu.appendChild(btn);
           });
@@ -6000,11 +6324,13 @@
         e.stopPropagation();
         const isOpen = switcher.classList.toggle('open');
         currentBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop(isOpen ? 'themeSwitcher' : null);
       });
 
       document.addEventListener('click', () => {
         switcher.classList.remove('open');
         currentBtn.setAttribute('aria-expanded', 'false');
+        if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop();
       });
 
       updateFaviconColor('white');
