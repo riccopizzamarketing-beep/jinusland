@@ -462,6 +462,11 @@
       justify-content: center;
       width: 100%;
       margin: 0 auto;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     .title-char {
@@ -3085,6 +3090,13 @@
         width: 29.8px;
         height: 29.8px;
       }
+      .theme-dot-btn:hover,
+      .theme-switcher.open .theme-current {
+        transform: scale(1.26);
+      }
+      .theme-option:hover {
+        transform: scale(1.22);
+      }
       .theme-j-glyph {
         width: 19.1px;
         height: 23.4px;
@@ -3151,13 +3163,17 @@
         background: rgba(18, 18, 18, 0.82);
         backdrop-filter: blur(10px) saturate(135%);
         -webkit-backdrop-filter: blur(10px) saturate(135%);
-        transform: translate3d(0, 0, 0);
+        transform-origin: top center;
+        transform: translate3d(0, 0, 0) scale(1);
         opacity: 1;
         will-change: transform, opacity;
         transition:
           transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
           opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
           background 0.2s ease;
+      }
+      .nav-switcher.open .nav-capsule {
+        transform: translate3d(0, 0, 0) scale(1.1);
       }
       .nav-switcher.is-hidden .nav-capsule {
         transform: translate3d(0, -165%, 0);
@@ -3192,8 +3208,8 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 0.3rem;
-        padding: 0.35rem 0.5rem 0.55rem;
+        gap: 0.54rem;
+        padding: 0.48rem 0.5rem 0.72rem;
         overflow: hidden;
         background: rgba(18, 18, 18, 0.82);
         backdrop-filter: blur(10px) saturate(135%);
@@ -3233,6 +3249,31 @@
       .nav-option.active {
         display: none;
       }
+      /* Phone: slightly larger & roomier opened lang / theme menus */
+      .lang-current {
+        transform-origin: right center;
+      }
+      .lang-switcher.open .lang-current {
+        transform: scale(1.12);
+      }
+      .lang-menu {
+        gap: 0.54rem;
+        margin-top: 0.46rem;
+        transform-origin: top right;
+        transform: translateY(-6px) scale(0.96);
+      }
+      .lang-switcher.open .lang-menu {
+        transform: translateY(0) scale(1.14);
+      }
+      .theme-menu {
+        gap: 0.56rem;
+        margin-top: 0.48rem;
+        transform-origin: top center;
+        transform: translateY(-6px) scale(0.96);
+      }
+      .theme-switcher.open .theme-menu {
+        transform: translateY(0) scale(1.14);
+      }
     }
 
     @media (max-width: 480px) {
@@ -3251,8 +3292,8 @@
         max-width: none;
       }
       .nav-menu {
-        gap: 0.32rem;
-        padding: 0.32rem 0.3rem 0.56rem;
+        gap: 0.58rem;
+        padding: 0.48rem 0.3rem 0.76rem;
         width: 100%;
         min-width: 0;
       }
@@ -3279,11 +3320,11 @@
         height: 13.75px;
       }
       .lang-menu {
-        gap: 0.3rem;
-        margin-top: 0.26rem;
+        gap: 0.56rem;
+        margin-top: 0.48rem;
       }
       .lang-option {
-        padding: 0.2rem 0.24rem;
+        padding: 0.22rem 0.24rem;
       }
       .lang-option .pixel-lang {
         height: 12.65px;
@@ -3291,6 +3332,10 @@
       .theme-switcher {
         top: 0.94rem;
         left: 0.32rem;
+      }
+      .theme-menu {
+        gap: 0.58rem;
+        margin-top: 0.5rem;
       }
       .theme-dot-btn {
         width: 28px;
@@ -3804,7 +3849,26 @@
               </div>
             </div>
 
-            <div class="smm-stair-item smm-stair-4" data-slider="smm-4" data-auto="true" data-auto-delay="2700">
+            <div class="smm-stair-item smm-stair-4" data-slider="smm-5" data-auto="true" data-auto-delay="2700">
+              <div class="stair-year-row"><span class="stair-year">[2022]</span></div>
+              <div class="smm-stair-top">
+                <div class="smm-stair-cover" data-open-modal="smm-5" role="button" tabindex="0" aria-label="Открыть smm креативы колледж архитектуры">
+                  <div class="cover-stack">
+                    <img class="cover-slide is-active" src="smm16.jpg?v=1" data-wave="1" fetchpriority="high" alt="smm 16" decoding="async" />
+                    <img class="cover-slide" data-src="smm17.jpg?v=1" data-wave="2" alt="smm 17" decoding="async" />
+                    <img class="cover-slide" data-src="smm18.jpg?v=1" data-wave="2" alt="smm 18" decoding="async" />
+                  </div>
+                </div>
+                <button class="smm-plus-btn" type="button" data-open-modal="smm-5" aria-label="Увеличить smm креативы колледж архитектуры">
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
+                </button>
+              </div>
+              <div class="stair-meta-row">
+                <p class="stair-niche-caption" data-niche="college">колледж архитектуры</p>
+              </div>
+            </div>
+
+            <div class="smm-stair-item smm-stair-5" data-slider="smm-4" data-auto="true" data-auto-delay="3600">
               <div class="stair-year-row"><span class="stair-year">[2024]</span></div>
               <div class="smm-stair-top">
                 <div class="smm-stair-cover" data-open-modal="smm-4" role="button" tabindex="0" aria-label="Открыть smm креативы тату-студия">
@@ -3820,25 +3884,6 @@
               </div>
               <div class="stair-meta-row">
                 <p class="stair-niche-caption" data-niche="tattoo">тату-студия</p>
-              </div>
-            </div>
-
-            <div class="smm-stair-item smm-stair-5" data-slider="smm-5" data-auto="true" data-auto-delay="3600">
-              <div class="stair-year-row"><span class="stair-year">[2022]</span></div>
-              <div class="smm-stair-top">
-                <div class="smm-stair-cover" data-open-modal="smm-5" role="button" tabindex="0" aria-label="Открыть smm креативы строительный колледж">
-                  <div class="cover-stack">
-                    <img class="cover-slide is-active" src="smm16.jpg?v=1" data-wave="1" fetchpriority="high" alt="smm 16" decoding="async" />
-                    <img class="cover-slide" data-src="smm17.jpg?v=1" data-wave="2" alt="smm 17" decoding="async" />
-                    <img class="cover-slide" data-src="smm18.jpg?v=1" data-wave="2" alt="smm 18" decoding="async" />
-                  </div>
-                </div>
-                <button class="smm-plus-btn" type="button" data-open-modal="smm-5" aria-label="Увеличить smm креативы строительный колледж">
-                  <svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
-                </button>
-              </div>
-              <div class="stair-meta-row">
-                <p class="stair-niche-caption" data-niche="college">строительный колледж</p>
               </div>
             </div>
           </div>
@@ -3873,10 +3918,10 @@
               </div>
             </div>
             <div class="deck-footer-row">
-              <button class="preview-watch-btn" type="button" data-open-modal="hkbad">
+              <a class="preview-watch-btn" href="https://www.behance.net/gallery/144711515/HKBAD-architecture-college-2022" target="_blank" rel="noopener noreferrer">
                 <svg class="preview-watch-icon" viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
                 <span class="open-project-btn-label">открыть проект</span>
-              </button>
+              </a>
               <div class="slide-pager" aria-label="Перелистывание слайдов хкбад">
                 <button class="slide-pager-arrow slide-pager-prev" type="button" data-slide-step="-1" aria-label="Предыдущий слайд">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 6 5 12 11 18" /></svg>
@@ -3907,10 +3952,10 @@
               </div>
             </div>
             <div class="deck-footer-row">
-              <button class="preview-watch-btn" type="button" data-open-modal="alova">
+              <a class="preview-watch-btn" href="https://www.behance.net/gallery/226526537/ALOVA-tatto-studio-2024" target="_blank" rel="noopener noreferrer">
                 <svg class="preview-watch-icon" viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
                 <span class="open-project-btn-label">открыть проект</span>
-              </button>
+              </a>
               <div class="slide-pager" aria-label="Перелистывание слайдов alova">
                 <button class="slide-pager-arrow slide-pager-prev" type="button" data-slide-step="-1" aria-label="Предыдущий слайд">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 6 5 12 11 18" /></svg>
@@ -3941,10 +3986,10 @@
               </div>
             </div>
             <div class="deck-footer-row">
-              <button class="preview-watch-btn" type="button" data-open-modal="atv2">
+              <a class="preview-watch-btn" href="https://www.behance.net/gallery/143627381/ATV2-music-album-2022" target="_blank" rel="noopener noreferrer">
                 <svg class="preview-watch-icon" viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
                 <span class="open-project-btn-label">открыть проект</span>
-              </button>
+              </a>
               <div class="slide-pager" aria-label="Перелистывание слайдов atv2">
                 <button class="slide-pager-arrow slide-pager-prev" type="button" data-slide-step="-1" aria-label="Предыдущий слайд">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 6 5 12 11 18" /></svg>
@@ -4054,7 +4099,7 @@
             </div>
 
             <div class="smm-stair-item motion-stair-7">
-              <div class="stair-year-row"><span class="stair-year">[2024]</span></div>
+              <div class="stair-year-row"><span class="stair-year">[2026]</span></div>
               <a class="smm-stair-cover motion-stair-cover" href="https://drive.google.com/drive/folders/1eO46cjjzbkNBwf481S5_DCc4MGnoDgaB?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Смотреть видео — 7">
                 <video class="motion-preview-video" data-src="motion9.mp4?v=1" loop muted playsinline preload="none"></video>
               </a>
@@ -5095,7 +5140,7 @@
         'smm-5': {
           slides: ['smm16.jpg?v=1', 'smm17.jpg?v=1', 'smm18.jpg?v=1'],
           href: null,
-          alt: 'smm design строительный колледж',
+          alt: 'smm design колледж архитектуры',
           duration: 1180,
           square: true,
           fastFade: true
@@ -5105,8 +5150,8 @@
             'smm1.jpg?v=2', 'smm2.jpg?v=2', 'smm3.jpg?v=2',
             'smm4.jpg?v=2', 'smm5.jpg?v=2', 'smm6.jpg?v=2',
             'smm7.jpg?v=2', 'smm8.jpg?v=2', 'smm9.jpg?v=2',
-            'smm10.jpg?v=1', 'smm11.jpg?v=1', 'smm12.jpg?v=1',
-            'smm16.jpg?v=1', 'smm17.jpg?v=1', 'smm18.jpg?v=1'
+            'smm16.jpg?v=1', 'smm17.jpg?v=1', 'smm18.jpg?v=1',
+            'smm10.jpg?v=1', 'smm11.jpg?v=1', 'smm12.jpg?v=1'
           ],
           href: null,
           alt: 'smm design',
@@ -5509,7 +5554,7 @@
           waitingDesc: 'пока дизайны готовятся можете здесь порисовать',
           tabletClear: 'очистить',
           tabletDownload: 'сохранить jpg',
-          niches: { beauty: 'бьюти', crypto: 'крипто-казино', agency: 'маркетинговое агентство', tattoo: 'тату-студия', college: 'строительный колледж', marketingService: 'маркетинг сервис' }
+          niches: { beauty: 'бьюти', crypto: 'крипто-казино', agency: 'маркетинговое агентство', tattoo: 'тату-студия', college: 'колледж архитектуры', marketingService: 'маркетинг сервис' }
         },
         ua: {
           badge1: 'я єгор',
@@ -5533,7 +5578,7 @@
           waitingDesc: 'поки дизайни готуються можете тут помалювати',
           tabletClear: 'очистити',
           tabletDownload: 'зберегти jpg',
-          niches: { beauty: "б'юті", crypto: 'крипто-казино', agency: 'маркетингова агенція', tattoo: 'тату-студія', college: 'будівельний коледж', marketingService: 'маркетинг сервіс' }
+          niches: { beauty: "б'юті", crypto: 'крипто-казино', agency: 'маркетингова агенція', tattoo: 'тату-студія', college: 'коледж архітектури', marketingService: 'маркетинг сервіс' }
         },
         eng: {
           badge1: "i'm egor",
@@ -5557,7 +5602,7 @@
           waitingDesc: 'while the designs are cooking you can draw here',
           tabletClear: 'clear',
           tabletDownload: 'save jpg',
-          niches: { beauty: 'beauty', crypto: 'crypto casino', agency: 'marketing agency', tattoo: 'tattoo studio', college: 'construction college', marketingService: 'marketing service' }
+          niches: { beauty: 'beauty', crypto: 'crypto casino', agency: 'marketing agency', tattoo: 'tattoo studio', college: 'architecture college', marketingService: 'marketing service' }
         },
         cz: {
           badge1: 'jsem egor',
@@ -5581,7 +5626,7 @@
           waitingDesc: 'než se designy připraví můžete si tu kreslit',
           tabletClear: 'smazat',
           tabletDownload: 'uložit jpg',
-          niches: { beauty: 'beauty', crypto: 'krypto kasino', agency: 'marketingová agentura', tattoo: 'tetovací studio', college: 'stavební škola', marketingService: 'marketingová služba' }
+          niches: { beauty: 'beauty', crypto: 'krypto kasino', agency: 'marketingová agentura', tattoo: 'tetovací studio', college: 'škola architektury', marketingService: 'marketingová služba' }
         },
         '日本語': {
           badge1: '私はエゴルです',
@@ -6528,6 +6573,14 @@
         currentBtn.setAttribute('aria-expanded', 'false');
         if (window.__syncMobileMenuBackdrop) window.__syncMobileMenuBackdrop();
       });
+
+      const titleEl = document.getElementById('title');
+      if (titleEl) {
+        titleEl.addEventListener('click', () => {
+          const nextIdx = (themes.indexOf(currentTheme) + 1) % themes.length;
+          setTheme(themes[nextIdx]);
+        });
+      }
 
       updateFaviconColor('white');
       renderThemeMenu();
