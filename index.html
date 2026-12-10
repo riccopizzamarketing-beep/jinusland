@@ -125,27 +125,6 @@
       --title-depth-2: rgba(84, 95, 67, 0.16);
     }
 
-    :root[data-theme="red"] {
-      --dot-color: #f28b8b;
-      --aura-core: rgba(242, 128, 128, 0.22);
-      --aura-mid: rgba(225, 110, 110, 0.10);
-      --aura-zero: rgba(225, 110, 110, 0);
-      --badge-text: #ffcccc;
-      --badge-bg: rgba(38, 16, 17, 0.86);
-      --badge-bg-2: rgba(52, 20, 22, 0.93);
-      --badge-bg-3: rgba(29, 12, 13, 0.94);
-      --glass-pill-bg: rgba(38, 16, 17, 0.88);
-      --badge-border: rgba(242, 139, 139, 0.36);
-      --badge-border-2: rgba(255, 164, 164, 0.44);
-      --badge-border-3: rgba(242, 139, 139, 0.38);
-      --accent-glow: rgba(242, 139, 139, 0.45);
-      --accent-glow-strong: rgba(242, 139, 139, 0.65);
-      --accent-box-glow: rgba(242, 139, 139, 0.14);
-      --heading-glow: rgba(242, 139, 139, 0.18);
-      --title-depth-1: rgba(242, 139, 139, 0.24);
-      --title-depth-2: rgba(205, 102, 102, 0.12);
-    }
-
     * {
       margin: 0;
       padding: 0;
@@ -2493,10 +2472,6 @@
       color: #717E5B;
     }
 
-    .theme-j-glyph[data-color="red"] {
-      color: #f28b8b;
-    }
-
     /* Top-center square frosted-blur horizontal navigation menu without any border (hides upward with blur on scroll down) */
     .nav-switcher {
       position: fixed;
@@ -3067,6 +3042,32 @@
       .pixel-pencil {
         width: 14.9px;
         height: 14.9px;
+      }
+      .nav-capsule {
+        transition:
+          padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          background 0.3s ease,
+          transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .nav-capsule:hover {
+        transform: scale(1.045);
+      }
+      .nav-switcher.open .nav-option:hover {
+        transform: scale(1.09);
+      }
+      .lang-current {
+        transform-origin: right center;
+        transition: color 0.3s ease, opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .lang-current:hover,
+      .lang-switcher.open .lang-current {
+        transform: scale(1.18);
+      }
+      .lang-option {
+        transform-origin: right center;
+      }
+      .lang-option:hover {
+        transform: translateX(-2px) scale(1.15);
       }
       .nav-current {
         max-width: 192px;
@@ -6406,9 +6407,9 @@
       });
     })();
 
-    // Accent color theme switcher (white default / pink #F58AB7 / blue #5ED1FF / green #717E5B / red)
+    // Accent color theme switcher (white default / pink #F58AB7 / blue #5ED1FF / green #717E5B)
     (function initThemeSwitcher() {
-      const themes = ['white', 'pink', 'blue', 'green', 'red'];
+      const themes = ['white', 'pink', 'blue', 'green'];
       let currentTheme = 'white';
       const pixelJSvg = '<svg class="pixel-j" viewBox="0 0 6 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v2H3zM3 3h2v6H3zM1 9h4v1H1zM1 10h3v1H1z" /></svg>';
 
@@ -6469,8 +6470,6 @@
             fctx.filter = 'hue-rotate(235deg) saturate(1.15) brightness(1.08)';
           } else if (theme === 'green') {
             fctx.filter = 'hue-rotate(105deg) saturate(0.42) brightness(0.72)';
-          } else if (theme === 'red') {
-            fctx.filter = 'hue-rotate(25deg) saturate(1.05) brightness(0.95)';
           }
           fctx.drawImage(img, 0, 0);
           faviconLink.href = c.toDataURL('image/png');
