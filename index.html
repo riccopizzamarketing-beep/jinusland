@@ -175,7 +175,7 @@
       display: block;
       filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.8));
       transform-origin: center center;
-      animation: faceIntroSlow 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: faceIntroSlow 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .face-intro-loader {
@@ -186,7 +186,7 @@
       color: rgba(255, 255, 255, 0.72);
       text-shadow: none;
       opacity: 0;
-      animation: faceLoaderFade 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: faceLoaderFade 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes faceLoaderFade {
@@ -294,7 +294,7 @@
       opacity: 0;
       transition: background 0.35s ease;
       animation:
-        pinkSpread 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2.6s forwards,
+        pinkSpread 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.6s forwards,
         pinkPulse 5s ease-in-out 4.1s infinite alternate;
     }
 
@@ -345,7 +345,7 @@
       opacity: 0;
       pointer-events: none;
       z-index: 6;
-      animation: popTopBadges 0.5s cubic-bezier(0.22, 1, 0.36, 1) 4.1s forwards;
+      animation: popTopBadges 0.5s cubic-bezier(0.22, 1, 0.36, 1) 3.1s forwards;
     }
 
     @keyframes popTopBadges {
@@ -430,7 +430,7 @@
       -webkit-filter: blur(9px);
       opacity: 0;
       pointer-events: none;
-      animation: popBottomSub 0.5s cubic-bezier(0.22, 1, 0.36, 1) 4.36s forwards;
+      animation: popBottomSub 0.5s cubic-bezier(0.22, 1, 0.36, 1) 3.36s forwards;
     }
 
     @keyframes popBottomSub {
@@ -486,7 +486,7 @@
       transition: color 0.35s ease;
 
       animation: charReveal 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: calc(2.6s + var(--i) * 0.17s);
+      animation-delay: calc(1.6s + var(--i) * 0.17s);
     }
 
     .title-char-j {
@@ -541,7 +541,7 @@
       transform: translateY(10px) scale(0.94);
       filter: blur(9px);
       -webkit-filter: blur(9px);
-      animation: popSocialBtns 0.5s cubic-bezier(0.22, 1, 0.36, 1) 4.36s forwards;
+      animation: popSocialBtns 0.5s cubic-bezier(0.22, 1, 0.36, 1) 3.36s forwards;
     }
 
     @keyframes popSocialBtns {
@@ -629,7 +629,7 @@
       flex-direction: column;
       align-items: center;
       opacity: 0;
-      animation: sheenAppear 0.35s ease 4.62s forwards;
+      animation: sheenAppear 0.35s ease 3.62s forwards;
     }
 
     .section-group {
@@ -2290,7 +2290,7 @@
       align-items: flex-end;
       font-family: inherit;
       opacity: 0;
-      animation: sheenAppear 0.3s ease 4.62s forwards;
+      animation: sheenAppear 0.3s ease 3.62s forwards;
     }
 
     .lang-current {
@@ -2376,7 +2376,7 @@
       align-items: center;
       font-family: inherit;
       opacity: 0;
-      animation: sheenAppear 0.3s ease 4.62s forwards;
+      animation: sheenAppear 0.3s ease 3.62s forwards;
     }
 
     .theme-dot-btn {
@@ -2491,7 +2491,7 @@
       pointer-events: none;
       opacity: 0;
       transform: translate3d(0, 0, 0);
-      animation: sheenAppear 0.3s ease 4.62s forwards;
+      animation: sheenAppear 0.3s ease 3.62s forwards;
       transition:
         transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2665,7 +2665,7 @@
       justify-content: flex-end;
       gap: 1.55rem;
       opacity: 0;
-      animation: sheenAppear 0.35s ease 4.62s forwards;
+      animation: sheenAppear 0.35s ease 3.62s forwards;
     }
 
     .bottom-face-reveal {
@@ -3045,20 +3045,21 @@
         height: 14.9px;
       }
       .pixel-pencil {
-        width: 14.9px;
-        height: 14.9px;
+        width: 16.4px;
+        height: 16.4px;
       }
       .nav-capsule {
+        padding: 0.27rem 0.38rem;
         transition:
           padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
           background 0.3s ease,
           transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .nav-capsule:hover {
-        transform: scale(1.045);
+        transform: scale(1.1);
       }
       .nav-switcher.open .nav-option:hover {
-        transform: scale(1.09);
+        transform: scale(1.16);
       }
       .lang-current {
         transform-origin: right center;
@@ -3068,6 +3069,15 @@
       .lang-switcher.open .lang-current {
         transform: scale(1.18);
       }
+      .lang-menu {
+        gap: 0.44rem;
+        margin-top: 0.42rem;
+        transform-origin: top right;
+        transform: translateY(-6px) scale(0.96);
+      }
+      .lang-switcher.open .lang-menu {
+        transform: translateY(0) scale(1.12);
+      }
       .lang-option {
         transform-origin: right center;
       }
@@ -3075,10 +3085,15 @@
         transform: translateX(-2px) scale(1.15);
       }
       .nav-current {
-        max-width: 192px;
+        font-size: clamp(1.06rem, 2.9vw, 1.2rem);
+        padding: 0.27rem 0.62rem;
+        max-width: 212px;
+      }
+      .nav-option {
+        font-size: clamp(1.06rem, 2.9vw, 1.2rem);
       }
       .nav-switcher.open .nav-menu {
-        max-width: 616px;
+        max-width: 680px;
       }
       .pixel-lang {
         height: 15.9px;
@@ -3093,6 +3108,15 @@
       .theme-dot-btn:hover,
       .theme-switcher.open .theme-current {
         transform: scale(1.26);
+      }
+      .theme-menu {
+        gap: 0.46rem;
+        margin-top: 0.44rem;
+        transform-origin: top center;
+        transform: translateY(-6px) scale(0.96);
+      }
+      .theme-switcher.open .theme-menu {
+        transform: translateY(0) scale(1.12);
       }
       .theme-option:hover {
         transform: scale(1.22);
@@ -4428,10 +4452,10 @@
         started = true;
         document.body.classList.remove('wait-face');
 
-        // Smooth 2-second 0% -> 100% loading text counter under the small face
+        // Smooth 1.15-second 0% -> 100% loading text counter under the small face
         const loaderEl = document.getElementById('faceIntroLoader');
         if (loaderEl) {
-          const loadDuration = 2000;
+          const loadDuration = 1150;
           const loadStart = performance.now();
           function tickLoader(now) {
             const progress = Math.max(0, Math.min(1, (now - loadStart) / loadDuration));
@@ -4451,7 +4475,7 @@
         setTimeout(() => {
           const intro = document.getElementById('faceIntro');
           if (intro) intro.remove();
-        }, 2650);
+        }, 1650);
 
         setupScrollProximityBoost();
 
@@ -4965,7 +4989,7 @@
 
       // Unified sequential scheduler: flips SMM blocks strictly one-by-one in 1 -> 2 -> 3 order
       if (autoQueue.length) {
-        const STEP_MS = 1100;
+        const STEP_MS = 935;
         let turnIdx = 0;
         let queueTimer = null;
         let queueStarted = false;
@@ -5006,7 +5030,7 @@
         function startSequentialQueue() {
           if (queueStarted) return;
           queueStarted = true;
-          scheduleNextTurn(950);
+          scheduleNextTurn(810);
         }
 
         const smmStair = document.querySelector('.smm-staircase:not(.motion-staircase)');
