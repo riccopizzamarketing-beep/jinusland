@@ -424,7 +424,7 @@
     .apple-badge.b-2 {
       background: var(--badge-bg-2);
       border: none;
-      color: #ffffff;
+      color: var(--badge-text);
       transform: rotate(4.5deg) translateY(-1px);
       z-index: 3;
       animation: floatBadge2 3.6s ease-in-out infinite;
@@ -1222,17 +1222,30 @@
       flex-direction: row;
     }
 
-    /* Desktop block 3: bottom row, intentionally off-center left, '+' on bottom-right */
+    /* Desktop block 3: row 2 left, '+' on bottom-right */
     .smm-stair-3 {
-      grid-column: 1 / 3;
+      grid-column: 1;
       grid-row: 2;
       justify-self: start;
       align-self: start;
-      margin-left: clamp(12%, 17%, 20%);
+      margin-left: clamp(0rem, 2.2vw, 2.2rem);
       margin-top: 0.25rem;
     }
 
     .smm-stair-3 .smm-stair-top {
+      flex-direction: row;
+    }
+
+    /* Desktop block 4: row 2 right (staggered lower for asymmetry), '+' on bottom-right */
+    .smm-stair-4 {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: end;
+      align-self: start;
+      margin-top: clamp(2.6rem, 5.2vw, 4.8rem);
+    }
+
+    .smm-stair-4 .smm-stair-top {
       flex-direction: row;
     }
 
@@ -1450,6 +1463,14 @@
       justify-self: end;
       align-self: start;
       margin-top: clamp(2.4rem, 4.8vw, 4.4rem);
+    }
+
+    .motion-stair-7 {
+      grid-column: 1;
+      grid-row: 4;
+      justify-self: start;
+      align-self: start;
+      margin-left: clamp(0rem, 2.2vw, 2.2rem);
     }
 
     /* Borderless/backgroundless white play-arrow button beside each SMM square */
@@ -1847,6 +1868,7 @@
       background: #080808;
       border: 1.15px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+      touch-action: pan-y;
     }
 
     .modal-preview-frame.hidden,
@@ -1877,10 +1899,9 @@
       stroke-width: 1.85;
     }
 
-    /* Project title + description caption above Branding card (symmetric padding keeps caption centered & clear of close ×) */
+    /* Project title + description caption above Branding card */
     .modal-branding-caption {
       width: 100%;
-      padding: 0 2.6rem;
       text-align: center;
       font-size: clamp(1.25rem, 3.64vw, 1.46rem);
       font-weight: 400;
@@ -1888,11 +1909,6 @@
       line-height: 1.35;
       color: rgba(255, 255, 255, 0.72);
       margin-bottom: -0.2rem;
-    }
-
-    .preview-modal-inner.is-branding-modal .preview-modal-close {
-      top: -0.15rem;
-      right: -4px;
     }
 
     .modal-branding-caption-title {
@@ -2306,15 +2322,17 @@
       justify-content: flex-end;
       background: transparent;
       border: none;
-      color: rgba(255, 255, 255, 0.78);
+      color: var(--dot-color);
+      opacity: 0.88;
       cursor: pointer;
       padding: 0.28rem 0.36rem;
-      transition: color 0.2s ease, transform 0.2s ease;
+      transition: color 0.3s ease, opacity 0.2s ease, transform 0.2s ease;
     }
 
     .lang-current:hover,
     .lang-switcher.open .lang-current {
-      color: #ffffff;
+      color: var(--dot-color);
+      opacity: 1;
     }
 
     .pixel-lang {
@@ -2353,10 +2371,11 @@
       justify-content: flex-end;
       background: transparent;
       border: none;
-      color: rgba(255, 255, 255, 0.52);
+      color: var(--dot-color);
+      opacity: 0.56;
       cursor: pointer;
       padding: 0.2rem 0.36rem;
-      transition: color 0.18s ease, transform 0.18s ease;
+      transition: color 0.3s ease, opacity 0.18s ease, transform 0.18s ease;
     }
 
     .lang-option .pixel-lang {
@@ -2364,7 +2383,8 @@
     }
 
     .lang-option:hover {
-      color: var(--badge-text);
+      color: var(--dot-color);
+      opacity: 1;
       transform: translateX(-2px);
     }
 
@@ -2653,7 +2673,7 @@
 
     .nav-option:hover,
     .nav-option:active {
-      color: #ffffff;
+      color: var(--dot-color);
       background: transparent;
       border: none;
     }
@@ -2933,7 +2953,8 @@
       .motion-stair-6 {
         margin-top: clamp(2.64rem, 5.28vw, 4.84rem);
       }
-      .motion-stair-3 {
+      .motion-stair-3,
+      .motion-stair-7 {
         margin-left: clamp(0rem, 2.42vw, 2.42rem);
       }
       .motion-stair-4 {
@@ -3123,16 +3144,43 @@
         visibility: visible;
         pointer-events: auto;
       }
-      /* Phone downward GPU-composited nav dropdown (zero layout reflow -> silky 60fps+) */
+      /* Phone downward GPU-composited nav dropdown + flicker-free scroll hide/reveal (no parent filter/opacity isolating backdrop-filter on iOS Safari) */
+      .nav-switcher {
+        transition: none;
+      }
+      .nav-switcher.is-hidden {
+        transform: none;
+        opacity: 1;
+        filter: none;
+        -webkit-filter: none;
+        pointer-events: none;
+      }
       .nav-capsule {
         position: relative;
-        transition: background 0.2s ease;
+        width: 150px;
+        background: rgba(18, 18, 18, 0.82);
+        backdrop-filter: blur(10px) saturate(135%);
+        -webkit-backdrop-filter: blur(10px) saturate(135%);
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        will-change: transform, opacity;
+        transition:
+          transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          background 0.2s ease;
+      }
+      .nav-switcher.is-hidden .nav-capsule {
+        transform: translate3d(0, -165%, 0);
+        opacity: 0;
+        pointer-events: none;
       }
       .nav-current {
+        width: 100%;
+        max-width: none;
         transition: color 0.18s ease;
       }
       .nav-switcher.open .nav-current {
-        max-width: 220px;
+        max-width: none;
         padding-left: 0.72rem;
         padding-right: 0.72rem;
         opacity: 1;
@@ -3144,39 +3192,53 @@
       }
       .nav-menu {
         position: absolute;
-        top: calc(100% + 0.45rem);
-        left: 50%;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 0.34rem;
-        padding: 0.52rem 0.9rem;
-        min-width: 152px;
-        max-width: none;
-        overflow: visible;
-        background: rgba(16, 16, 16, 0.9);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+        gap: 0.3rem;
+        padding: 0.35rem 0.5rem 0.55rem;
+        overflow: hidden;
+        background: rgba(18, 18, 18, 0.82);
+        backdrop-filter: blur(10px) saturate(135%);
+        -webkit-backdrop-filter: blur(10px) saturate(135%);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
         opacity: 0;
         visibility: hidden;
-        transform: translate3d(-50%, -10px, 0) scale(0.94);
+        transform: translate3d(0, 0, 0) scaleY(0.2);
         transform-origin: top center;
         pointer-events: none;
         will-change: transform, opacity;
         transition:
-          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
           opacity 0.18s ease,
-          visibility 0.22s;
+          visibility 0.24s;
       }
       .nav-switcher.open .nav-menu {
         max-width: none;
         opacity: 1;
         visibility: visible;
-        transform: translate3d(-50%, 0, 0) scale(1);
+        transform: translate3d(0, 0, 0) scaleY(1);
         pointer-events: auto;
       }
       .nav-option {
         font-size: clamp(0.96rem, 2.64vw, 1.09rem);
+        opacity: 0;
+        transform: translate3d(0, -5px, 0);
+        transition:
+          opacity 0.2s ease 0.05s,
+          transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+          color 0.18s ease;
+      }
+      .nav-switcher.open .nav-option {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
       }
       .nav-option.active {
         display: none;
@@ -3184,25 +3246,28 @@
     }
 
     @media (max-width: 480px) {
-      /* Menu +15% larger on phone (downward smooth dropdown, matching item font size) */
+      /* Menu +15% larger on phone (seamless flush dropdown matching exact preview button width) */
       .nav-switcher {
         top: 0.92rem;
       }
       .nav-capsule {
+        width: 152px;
         padding: 0.25rem 0.3rem;
       }
       .nav-current {
         font-size: 1.13rem;
-        padding: 0.28rem 0.72rem;
-        max-width: 210px;
+        padding: 0.28rem 0.5rem;
+        width: 100%;
+        max-width: none;
       }
       .nav-menu {
-        gap: 0.34rem;
-        padding: 0.54rem 0.95rem;
-        min-width: 162px;
+        gap: 0.32rem;
+        padding: 0.32rem 0.3rem 0.56rem;
+        width: 100%;
+        min-width: 0;
       }
       .nav-option {
-        padding: 0.3rem 0.56rem;
+        padding: 0.3rem 0.45rem;
         font-size: 1.13rem;
       }
       .nav-option-icon {
@@ -3434,6 +3499,13 @@
       .smm-stair-3 .smm-stair-top {
         flex-direction: row;
       }
+      .smm-stair-4 {
+        align-self: flex-end;
+        margin: 0;
+      }
+      .smm-stair-4 .smm-stair-top {
+        flex-direction: row-reverse;
+      }
       .smm-stair-top {
         gap: 0.38rem;
       }
@@ -3477,7 +3549,8 @@
       .smm-stair-1 .stair-year-row {
         margin-left: 0;
       }
-      .smm-stair-2 .stair-year-row {
+      .smm-stair-2 .stair-year-row,
+      .smm-stair-4 .stair-year-row {
         margin-left: calc(31px + 0.38rem);
       }
       .stair-meta-row {
@@ -3493,12 +3566,14 @@
       .smm-stair-1 .stair-meta-row {
         margin-left: 0;
       }
-      .smm-stair-2 .stair-meta-row {
+      .smm-stair-2 .stair-meta-row,
+      .smm-stair-4 .stair-meta-row {
         margin-left: calc(31px + 0.38rem);
       }
       .motion-stair-1,
       .motion-stair-3,
-      .motion-stair-5 {
+      .motion-stair-5,
+      .motion-stair-7 {
         align-self: flex-start;
         margin: 0;
       }
@@ -3731,6 +3806,25 @@
                 <p class="stair-niche-caption" data-niche="agency">маркетинговое агентство</p>
               </div>
             </div>
+
+            <div class="smm-stair-item smm-stair-4" data-slider="smm-4" data-auto="true" data-auto-delay="2700">
+              <div class="stair-year-row"><span class="stair-year">[2024]</span></div>
+              <div class="smm-stair-top">
+                <div class="smm-stair-cover" data-open-modal="smm-4" role="button" tabindex="0" aria-label="Открыть smm креативы тату-студия">
+                  <div class="cover-stack">
+                    <img class="cover-slide is-active" src="smm10.jpg?v=1" data-wave="1" fetchpriority="high" alt="smm 10" decoding="async" />
+                    <img class="cover-slide" data-src="smm11.jpg?v=1" data-wave="2" alt="smm 11" decoding="async" />
+                    <img class="cover-slide" data-src="smm12.jpg?v=1" data-wave="2" alt="smm 12" decoding="async" />
+                  </div>
+                </div>
+                <button class="smm-plus-btn" type="button" data-open-modal="smm-4" aria-label="Увеличить smm креативы тату-студия">
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11" /></svg>
+                </button>
+              </div>
+              <div class="stair-meta-row">
+                <p class="stair-niche-caption" data-niche="tattoo">тату-студия</p>
+              </div>
+            </div>
           </div>
         </article>
       </div>
@@ -3942,6 +4036,19 @@
                 </div>
               </div>
             </div>
+
+            <div class="smm-stair-item motion-stair-7">
+              <div class="stair-year-row"><span class="stair-year">[2024]</span></div>
+              <a class="smm-stair-cover motion-stair-cover" href="https://drive.google.com/drive/folders/1eO46cjjzbkNBwf481S5_DCc4MGnoDgaB?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Смотреть видео — 7">
+                <video class="motion-preview-video" data-src="motion9.mp4?v=1" loop muted playsinline preload="none"></video>
+              </a>
+              <div class="stair-meta-row">
+                <p class="stair-niche-caption" data-niche="marketingService">маркетинг сервис</p>
+                <div class="motion-progress-track" aria-hidden="true">
+                  <div class="motion-progress-fill"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
       </div>
@@ -4018,10 +4125,9 @@
     </div>
   </section>
 
-  <!-- Fullscreen preview modal for Branding 2×2 grid & SMM with synced timeline bar -->
+  <!-- Fullscreen preview modal for Branding & SMM -->
   <div class="preview-modal" id="previewModal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="preview-modal-inner" id="previewModalInner">
-      <button class="preview-modal-close" id="previewModalClose" type="button" aria-label="Закрыть">&times;</button>
       <p class="modal-branding-caption hidden" id="modalBrandingCaption"></p>
       <div class="modal-branding-stage hidden" id="modalBrandingStage">
         <button class="slide-pager-arrow slide-pager-prev modal-branding-side" type="button" data-branding-step="-1" aria-label="Предыдущий слайд">
@@ -4558,7 +4664,73 @@
       });
     })();
 
-    // Card sliders: manual instant-cut arrows/swipe on Branding (alova, хкбад) & strict 1 -> 2 -> 3 sequential auto-flip on SMM
+    // Shared inertia-aware Mac trackpad gesture stepper (strictly 1 flick = 1 slide, never locks on slide 2 or skips 2-3 slides)
+    window.__createTrackpadStepper = function createTrackpadStepper(onStep) {
+      let accum = 0;
+      let consumed = false;
+      let lastDir = 0;
+      let lastTrigger = 0;
+      let minAbsAfterTrigger = Infinity;
+      let idleTimer = null;
+
+      function reset() {
+        accum = 0;
+        consumed = false;
+        lastDir = 0;
+        minAbsAfterTrigger = Infinity;
+        if (idleTimer) {
+          clearTimeout(idleTimer);
+          idleTimer = null;
+        }
+      }
+
+      function handleDelta(primary) {
+        const abs = Math.abs(primary);
+        if (abs < 1.5) return;
+
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(reset, 115);
+
+        const now = performance.now();
+        const dir = primary > 0 ? 1 : -1;
+
+        if (consumed) {
+          if (dir === lastDir && abs < minAbsAfterTrigger) {
+            minAbsAfterTrigger = abs;
+          }
+          const elapsed = now - lastTrigger;
+          const reversed = (dir !== lastDir && abs >= 10 && elapsed >= 220);
+          const newFlick = (dir === lastDir && elapsed >= 260 && abs >= Math.max(18, minAbsAfterTrigger * 2.1 + 6));
+          if (reversed || newFlick) {
+            consumed = false;
+            accum = 0;
+            minAbsAfterTrigger = Infinity;
+          } else {
+            return;
+          }
+        }
+
+        if ((now - lastTrigger) < 260) return;
+
+        if (lastDir && dir !== lastDir) {
+          accum = 0;
+        }
+        lastDir = dir;
+        accum += primary;
+
+        if (Math.abs(accum) >= 22) {
+          accum = 0;
+          consumed = true;
+          lastTrigger = now;
+          minAbsAfterTrigger = abs;
+          onStep(dir);
+        }
+      }
+
+      return { handleDelta, reset };
+    };
+
+    // Card sliders: manual fade in-out arrows/swipe/trackpad on Branding (alova, хкбад, atv2) & strict 1 -> 2 -> 3 sequential auto-flip on SMM
     (function initCardSliders() {
       const sliderCards = Array.from(document.querySelectorAll('[data-slider]'));
       const modalEl = document.getElementById('previewModal');
@@ -4624,21 +4796,21 @@
             return true;
           }
 
-          // Manual arrows/swipe: pre-hydrate target + next neighbor for instant subsequent flips
-          const neighborSlide = slides[(targetIdx + 1) % count];
-          if (neighborSlide && neighborSlide.dataset && neighborSlide.dataset.src) {
-            hydrate(neighborSlide);
+          // Manual arrows/swipe: immediately activate target slide (never stall 3.5s on slow/unhydrated image) and pre-hydrate neighbors
+          if (targetSlide && targetSlide.dataset && targetSlide.dataset.src && !targetSlide.getAttribute('src')) {
+            targetSlide.src = targetSlide.dataset.src;
+            targetSlide.removeAttribute('data-src');
           }
-          if (isReady) {
-            switchToken++;
-            commitSlide(targetIdx, true);
-            return true;
+          const nextNeighbor = slides[(targetIdx + 1) % count];
+          if (nextNeighbor && nextNeighbor.dataset && nextNeighbor.dataset.src) {
+            hydrate(nextNeighbor);
           }
-          const token = ++switchToken;
-          hydrate(targetSlide).then(() => {
-            if (token !== switchToken) return;
-            commitSlide(targetIdx, true);
-          });
+          const prevNeighbor = slides[(targetIdx - 1 + count) % count];
+          if (prevNeighbor && prevNeighbor.dataset && prevNeighbor.dataset.src) {
+            hydrate(prevNeighbor);
+          }
+          switchToken++;
+          commitSlide(targetIdx, true);
           return true;
         }
 
@@ -4695,6 +4867,24 @@
             }
             touchAxis = null;
           }, { passive: true });
+
+          swipeTarget.addEventListener('touchcancel', () => {
+            touchAxis = null;
+          }, { passive: true });
+
+          // Horizontal Mac trackpad two-finger swipe when hovering over branding cards on the main page
+          if (swipeTarget.classList.contains('branding-frame') && window.__createTrackpadStepper) {
+            const cardTrackpad = window.__createTrackpadStepper((dir) => {
+              showSlide(currentIdx + dir, true);
+            });
+            swipeTarget.addEventListener('wheel', (e) => {
+              if (modalEl && modalEl.classList.contains('open')) return;
+              if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.15 && Math.abs(e.deltaX) >= 1.5) {
+                e.preventDefault();
+                cardTrackpad.handleDelta(e.deltaX);
+              }
+            }, { passive: false });
+          }
 
           swipeTarget.addEventListener('click', (e) => {
             if (performance.now() < suppressClickUntil) {
@@ -4878,11 +5068,20 @@
           square: true,
           fastFade: true
         },
+        'smm-4': {
+          slides: ['smm10.jpg?v=1', 'smm11.jpg?v=1', 'smm12.jpg?v=1'],
+          href: null,
+          alt: 'smm design тату-студия',
+          duration: 1180,
+          square: true,
+          fastFade: true
+        },
         smm: {
           slides: [
             'smm1.jpg?v=2', 'smm2.jpg?v=2', 'smm3.jpg?v=2',
             'smm4.jpg?v=2', 'smm5.jpg?v=2', 'smm6.jpg?v=2',
-            'smm7.jpg?v=2', 'smm8.jpg?v=2', 'smm9.jpg?v=2'
+            'smm7.jpg?v=2', 'smm8.jpg?v=2', 'smm9.jpg?v=2',
+            'smm10.jpg?v=1', 'smm11.jpg?v=1', 'smm12.jpg?v=1'
           ],
           href: null,
           alt: 'smm design',
@@ -4935,27 +5134,53 @@
         });
       }
 
-      // Touch swipe inside opened SMM modal in addition to ← → arrows
-      if (modalFrame) {
-        let smmTouchStartX = 0;
-        let smmTouchLastX = 0;
-        modalFrame.addEventListener('touchstart', (e) => {
+      function bindModalTouchSwipe(el, isActiveFn, onStep) {
+        if (!el) return;
+        let tStartX = 0;
+        let tStartY = 0;
+        let tLastX = 0;
+        let tAxis = null;
+
+        el.addEventListener('touchstart', (e) => {
           if (!e.touches || e.touches.length !== 1) return;
-          smmTouchStartX = e.touches[0].clientX;
-          smmTouchLastX = smmTouchStartX;
+          tStartX = e.touches[0].clientX;
+          tStartY = e.touches[0].clientY;
+          tLastX = tStartX;
+          tAxis = null;
         }, { passive: true });
-        modalFrame.addEventListener('touchmove', (e) => {
+
+        el.addEventListener('touchmove', (e) => {
           if (!e.touches || e.touches.length !== 1) return;
-          smmTouchLastX = e.touches[0].clientX;
-        }, { passive: true });
-        modalFrame.addEventListener('touchend', () => {
-          if (!slideshowDecks[activeModalType]) return;
-          const dx = smmTouchLastX - smmTouchStartX;
-          if (Math.abs(dx) >= 34) {
-            stepSmmModalSlide(dx < 0 ? 1 : -1);
+          const x = e.touches[0].clientX;
+          const y = e.touches[0].clientY;
+          tLastX = x;
+          const dx = x - tStartX;
+          const dy = y - tStartY;
+          if (tAxis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+            tAxis = Math.abs(dx) > Math.abs(dy) * 1.05 ? 'x' : 'y';
           }
+          if (tAxis === 'x') {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        el.addEventListener('touchend', () => {
+          if (tAxis === 'x' && isActiveFn()) {
+            const dx = tLastX - tStartX;
+            if (Math.abs(dx) >= 28) {
+              onStep(dx < 0 ? 1 : -1);
+            }
+          }
+          tAxis = null;
+        }, { passive: true });
+
+        el.addEventListener('touchcancel', () => {
+          tAxis = null;
         }, { passive: true });
       }
+
+      // Touch swipe inside opened SMM modal (with horizontal lock so iOS never cancels or locks on slide 2)
+      bindModalTouchSwipe(modalFrame, () => Boolean(slideshowDecks[activeModalType]), stepSmmModalSlide);
 
       function renderBrandingCaption(type) {
         if (!brandingCaptionEl) return;
@@ -5001,21 +5226,19 @@
         });
       });
 
-      // Mac trackpad two-finger swipe / mouse wheel (fade in-out, strictly 1 gesture = 1 slide even with long macOS inertia tails)
-      let modalWheelAccum = 0;
-      let modalWheelConsumed = false;
-      let modalWheelLastDir = 0;
-      let modalWheelLastTrigger = 0;
-      let modalWheelIdleTimer = null;
+      // Mac trackpad two-finger swipe / mouse wheel (fade in-out, strictly 1 flick = 1 slide, unlocks cleanly for slides 2 -> 3 -> 4 -> 5)
+      const modalTrackpad = window.__createTrackpadStepper
+        ? window.__createTrackpadStepper((dir) => {
+            if (slideshowDecks[activeModalType]) {
+              stepSmmModalSlide(dir);
+            } else if (brandingGrids[activeModalType]) {
+              stepBrandingSlide(dir);
+            }
+          })
+        : { handleDelta: () => {}, reset: () => {} };
 
       function resetModalWheelState() {
-        modalWheelAccum = 0;
-        modalWheelConsumed = false;
-        modalWheelLastDir = 0;
-        if (modalWheelIdleTimer) {
-          clearTimeout(modalWheelIdleTimer);
-          modalWheelIdleTimer = null;
-        }
+        modalTrackpad.reset();
       }
 
       modal.addEventListener('wheel', (e) => {
@@ -5025,90 +5248,13 @@
         if (!isSmm && !isBranding) return;
 
         e.preventDefault();
-        const now = performance.now();
         const primary = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-
-        // Keep extending idle timer during the entire macOS inertia tail so trailing momentum never flips extra slides
-        if (modalWheelIdleTimer) clearTimeout(modalWheelIdleTimer);
-        modalWheelIdleTimer = setTimeout(() => {
-          modalWheelAccum = 0;
-          modalWheelConsumed = false;
-          modalWheelLastDir = 0;
-          modalWheelIdleTimer = null;
-        }, 180);
-
-        if (Math.abs(primary) < 1) return;
-        const dir = primary > 0 ? 1 : -1;
-
-        // Only unlock early if user deliberately reverses swipe direction after minimum cooldown
-        if (modalWheelConsumed) {
-          if (dir !== modalWheelLastDir && Math.abs(primary) >= 14 && (now - modalWheelLastTrigger) >= 300) {
-            modalWheelConsumed = false;
-            modalWheelAccum = 0;
-          } else {
-            return;
-          }
-        }
-
-        if ((now - modalWheelLastTrigger) < 340) return;
-
-        if (modalWheelLastDir && dir !== modalWheelLastDir) {
-          modalWheelAccum = 0;
-        }
-        modalWheelLastDir = dir;
-        modalWheelAccum += primary;
-
-        if (Math.abs(modalWheelAccum) >= 24) {
-          modalWheelAccum = 0;
-          modalWheelConsumed = true;
-          modalWheelLastTrigger = now;
-          if (isSmm) {
-            stepSmmModalSlide(dir);
-          } else {
-            stepBrandingSlide(dir);
-          }
-        }
+        modalTrackpad.handleDelta(primary);
       }, { passive: false });
 
       // Touch swipe + click-and-drag on opened Branding cards (fade in-out, no direct scroll)
       if (brandingGridEl) {
-        let brTouchStartX = 0;
-        let brTouchStartY = 0;
-        let brTouchLastX = 0;
-        let brTouchAxis = null;
-
-        brandingGridEl.addEventListener('touchstart', (e) => {
-          if (!e.touches || e.touches.length !== 1) return;
-          brTouchStartX = e.touches[0].clientX;
-          brTouchStartY = e.touches[0].clientY;
-          brTouchLastX = brTouchStartX;
-          brTouchAxis = null;
-        }, { passive: true });
-
-        brandingGridEl.addEventListener('touchmove', (e) => {
-          if (!e.touches || e.touches.length !== 1) return;
-          const x = e.touches[0].clientX;
-          const y = e.touches[0].clientY;
-          brTouchLastX = x;
-          const dx = x - brTouchStartX;
-          const dy = y - brTouchStartY;
-          if (brTouchAxis === null && (Math.abs(dx) > 9 || Math.abs(dy) > 9)) {
-            brTouchAxis = Math.abs(dx) > Math.abs(dy) * 1.1 ? 'x' : 'y';
-          }
-          if (brTouchAxis === 'x') {
-            e.preventDefault();
-          }
-        }, { passive: false });
-
-        brandingGridEl.addEventListener('touchend', () => {
-          if (brTouchAxis === 'x' && brandingGrids[activeModalType]) {
-            const dx = brTouchLastX - brTouchStartX;
-            if (Math.abs(dx) >= 30) {
-              stepBrandingSlide(dx < 0 ? 1 : -1);
-            }
-          }
-          brTouchAxis = null;
-        }, { passive: true });
+        bindModalTouchSwipe(brandingGridEl, () => Boolean(brandingGrids[activeModalType]), stepBrandingSlide);
 
         let isDragging = false;
         let dragStartX = 0;
@@ -5338,7 +5484,7 @@
           waitingDesc: 'пока дизайны готовятся можете здесь порисовать',
           tabletClear: 'очистить',
           tabletDownload: 'сохранить jpg',
-          niches: { beauty: 'бьюти', crypto: 'крипто-казино', agency: 'маркетинговое агентство' }
+          niches: { beauty: 'бьюти', crypto: 'крипто-казино', agency: 'маркетинговое агентство', tattoo: 'тату-студия', marketingService: 'маркетинг сервис' }
         },
         ua: {
           badge1: 'я єгор',
@@ -5362,7 +5508,7 @@
           waitingDesc: 'поки дизайни готуються можете тут помалювати',
           tabletClear: 'очистити',
           tabletDownload: 'зберегти jpg',
-          niches: { beauty: "б'юті", crypto: 'крипто-казино', agency: 'маркетингова агенція' }
+          niches: { beauty: "б'юті", crypto: 'крипто-казино', agency: 'маркетингова агенція', tattoo: 'тату-студія', marketingService: 'маркетинг сервіс' }
         },
         eng: {
           badge1: "i'm egor",
@@ -5386,7 +5532,7 @@
           waitingDesc: 'while the designs are cooking you can draw here',
           tabletClear: 'clear',
           tabletDownload: 'save jpg',
-          niches: { beauty: 'beauty', crypto: 'crypto casino', agency: 'marketing agency' }
+          niches: { beauty: 'beauty', crypto: 'crypto casino', agency: 'marketing agency', tattoo: 'tattoo studio', marketingService: 'marketing service' }
         },
         cz: {
           badge1: 'jsem egor',
@@ -5410,7 +5556,7 @@
           waitingDesc: 'než se designy připraví můžete si tu kreslit',
           tabletClear: 'smazat',
           tabletDownload: 'uložit jpg',
-          niches: { beauty: 'beauty', crypto: 'krypto kasino', agency: 'marketingová agentura' }
+          niches: { beauty: 'beauty', crypto: 'krypto kasino', agency: 'marketingová agentura', tattoo: 'tetovací studio', marketingService: 'marketingová služba' }
         },
         '日本語': {
           badge1: '私はエゴルです',
@@ -5434,7 +5580,7 @@
           waitingDesc: 'デザインを準備している間ここで落書きできます',
           tabletClear: '消去',
           tabletDownload: 'jpgを保存',
-          niches: { beauty: 'ビューティー', crypto: 'クリプトカジノ', agency: 'マーケティング代理店' }
+          niches: { beauty: 'ビューティー', crypto: 'クリプトカジノ', agency: 'マーケティング代理店', tattoo: 'タトゥースタジオ', marketingService: 'マーケティングサービス' }
         }
       };
 
@@ -6249,21 +6395,37 @@
       const faviconLink = document.querySelector('link[rel="icon"]');
       const baseFaviconHref = faviconLink ? faviconLink.href : null;
 
-      // Rotate top-left pixelated 'j' glyph smoothly in sync with scrolling down (clockwise) and up (counter-clockwise)
-      let spinRaf = false;
-      function syncJScrollSpin() {
-        spinRaf = false;
-        if (!currentGlyph) return;
-        const angle = (window.scrollY || 0) * 0.28;
-        currentGlyph.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+      // Smooth 60/120fps GPU-interpolated spin for top-left 'j' glyph (eliminates scroll-event throttling/stutter)
+      let spinRunning = false;
+      let currentAngle = (window.scrollY || 0) * 0.28;
+      if (currentGlyph) {
+        currentGlyph.style.transform = `translate3d(0, 0, 0) rotate(${currentAngle.toFixed(2)}deg)`;
       }
+
+      function tickJSpin() {
+        const targetAngle = (window.scrollY || 0) * 0.28;
+        const diff = targetAngle - currentAngle;
+        if (Math.abs(diff) < 0.04) {
+          currentAngle = targetAngle;
+          if (currentGlyph) {
+            currentGlyph.style.transform = `translate3d(0, 0, 0) rotate(${currentAngle.toFixed(2)}deg)`;
+          }
+          spinRunning = false;
+          return;
+        }
+        currentAngle += diff * 0.26;
+        if (currentGlyph) {
+          currentGlyph.style.transform = `translate3d(0, 0, 0) rotate(${currentAngle.toFixed(2)}deg)`;
+        }
+        requestAnimationFrame(tickJSpin);
+      }
+
       window.addEventListener('scroll', () => {
-        if (!spinRaf) {
-          spinRaf = true;
-          requestAnimationFrame(syncJScrollSpin);
+        if (!spinRunning) {
+          spinRunning = true;
+          requestAnimationFrame(tickJSpin);
         }
       }, { passive: true });
-      syncJScrollSpin();
 
       function updateFaviconColor(theme) {
         if (!faviconLink || !baseFaviconHref) return;
